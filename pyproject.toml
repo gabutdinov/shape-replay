@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools==80.9.0", "wheel==0.45.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shape-replay"
+version = "0.1.0"
+description = "Replay controlled integer matmul histories on two IREE CPU drivers."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY.md"]
+dependencies = [
+    "iree-base-compiler==3.15.0",
+    "iree-base-core==3.15.0",
+    "iree-base-runtime==3.15.0",
+    "numpy==2.2.6",
+]
+
+[project.scripts]
+shape-replay = "shape_replay:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+py-modules = ["shape_replay"]

@@ -1,0 +1,536 @@
+{
+  "calls": 704,
+  "command": "control",
+  "compilations": 8,
+  "compiler": [
+    "IREE (https://iree.dev):",
+    "  IREE compiler version 3.15.0rc20261212 @ d7527a5cff72bee3e268349bf6a2d6a28a01e428",
+    "  LLVM version 24.0.0git",
+    "  Optimized build"
+  ],
+  "contexts": 352,
+  "data": {
+    "pilot/ordinary": {
+      "A": {
+        "expected": {
+          "dtype": "int32",
+          "sha256": "761ffc6558e0419a0120a6a7582cbd4507c6a792a062d59ac505a8d02e551373",
+          "shape": [
+            6,
+            3
+          ]
+        },
+        "lhs": {
+          "dtype": "int32",
+          "sha256": "2cc9c85a877e84862af79665c10b9281661779911219ae429f88d50662067eac",
+          "shape": [
+            6,
+            17
+          ]
+        },
+        "rhs": {
+          "dtype": "int32",
+          "sha256": "536b9f4727325f93c6cf7f2a57e7f871ac7c9364ba2f09967390c0aacb60fd16",
+          "shape": [
+            17,
+            3
+          ]
+        }
+      },
+      "B": {
+        "expected": {
+          "dtype": "int32",
+          "sha256": "531d4811103c54807d75b12ff6259bb2cd171a0ec2878dccb8a23048b788ba78",
+          "shape": [
+            34,
+            17
+          ]
+        },
+        "lhs": {
+          "dtype": "int32",
+          "sha256": "34ff8694b8bea3fc47a202edc5df51cdd5c2e123ae0443499c4a53b076170e6b",
+          "shape": [
+            34,
+            3
+          ]
+        },
+        "rhs": {
+          "dtype": "int32",
+          "sha256": "54b7b7ddf9ba9b50159cbb530c6919f49d8cce1f20e3dbbf04fb5f93c7d736c7",
+          "shape": [
+            3,
+            17
+          ]
+        }
+      },
+      "C": {
+        "expected": {
+          "dtype": "int32",
+          "sha256": "9b2cf3e462cea961c1afcf395d51df6522d3a1c5c07ef814fc910bb67c541b4a",
+          "shape": [
+            6,
+            3
+          ]
+        },
+        "lhs": {
+          "dtype": "int32",
+          "sha256": "34ff8694b8bea3fc47a202edc5df51cdd5c2e123ae0443499c4a53b076170e6b",
+          "shape": [
+            6,
+            17
+          ]
+        },
+        "rhs": {
+          "dtype": "int32",
+          "sha256": "54b7b7ddf9ba9b50159cbb530c6919f49d8cce1f20e3dbbf04fb5f93c7d736c7",
+          "shape": [
+            17,
+            3
+          ]
+        }
+      }
+    },
+    "pilot/transposed": {
+      "A": {
+        "expected": {
+          "dtype": "int32",
+          "sha256": "761ffc6558e0419a0120a6a7582cbd4507c6a792a062d59ac505a8d02e551373",
+          "shape": [
+            6,
+            3
+          ]
+        },
+        "lhs": {
+          "dtype": "int32",
+          "sha256": "2cc9c85a877e84862af79665c10b9281661779911219ae429f88d50662067eac",
+          "shape": [
+            6,
+            17
+          ]
+        },
+        "rhs": {
+          "dtype": "int32",
+          "sha256": "8a52b0e3062aab2d91e801e21f54f08e3cb00540ba7d5b341851460c55be919f",
+          "shape": [
+            3,
+            17
+          ]
+        }
+      },
+      "B": {
+        "expected": {
+          "dtype": "int32",
+          "sha256": "531d4811103c54807d75b12ff6259bb2cd171a0ec2878dccb8a23048b788ba78",
+          "shape": [
+            34,
+            17
+          ]
+        },
+        "lhs": {
+          "dtype": "int32",
+          "sha256": "34ff8694b8bea3fc47a202edc5df51cdd5c2e123ae0443499c4a53b076170e6b",
+          "shape": [
+            34,
+            3
+          ]
+        },
+        "rhs": {
+          "dtype": "int32",
+          "sha256": "de57f35a9c38cc18723e2525ac5f38d6a700050a2a18a27e8f7f3b617371d8eb",
+          "shape": [
+            17,
+            3
+          ]
+        }
+      },
+      "C": {
+        "expected": {
+          "dtype": "int32",
+          "sha256": "9e08d552e4f071fa639a452345cbed096f69ddfc399533631d94cabbbae33f54",
+          "shape": [
+            6,
+            3
+          ]
+        },
+        "lhs": {
+          "dtype": "int32",
+          "sha256": "34ff8694b8bea3fc47a202edc5df51cdd5c2e123ae0443499c4a53b076170e6b",
+          "shape": [
+            6,
+            17
+          ]
+        },
+        "rhs": {
+          "dtype": "int32",
+          "sha256": "de57f35a9c38cc18723e2525ac5f38d6a700050a2a18a27e8f7f3b617371d8eb",
+          "shape": [
+            3,
+            17
+          ]
+        }
+      }
+    }
+  },
+  "driver_order": [
+    [
+      "local-sync",
+      "local-task"
+    ],
+    [
+      "local-task",
+      "local-sync"
+    ]
+  ],
+  "drivers": {
+    "local-sync": {
+      "calls": 352,
+      "contexts": 176,
+      "contrasts": {
+        "pilot/ordinary": {
+          "ABA_vs_A": {
+            "different": 0,
+            "equal": 4,
+            "unstable": 0
+          },
+          "ABA_vs_AAA": {
+            "different": 0,
+            "equal": 4,
+            "unstable": 0
+          },
+          "ABA_vs_ACA": {
+            "different": 0,
+            "equal": 4,
+            "unstable": 0
+          },
+          "same_backend_dynamic_vs_static": {
+            "different": 0,
+            "equal": 88
+          },
+          "same_mode_backend_vs_backend": {
+            "different": 0,
+            "equal": 88
+          }
+        },
+        "pilot/transposed": {
+          "ABA_vs_A": {
+            "different": 0,
+            "equal": 4,
+            "unstable": 0
+          },
+          "ABA_vs_AAA": {
+            "different": 0,
+            "equal": 4,
+            "unstable": 0
+          },
+          "ABA_vs_ACA": {
+            "different": 0,
+            "equal": 4,
+            "unstable": 0
+          },
+          "same_backend_dynamic_vs_static": {
+            "different": 0,
+            "equal": 88
+          },
+          "same_mode_backend_vs_backend": {
+            "different": 0,
+            "equal": 88
+          }
+        }
+      },
+      "device_id": "local-sync",
+      "findings": [],
+      "injections": 0,
+      "mismatches": 0,
+      "raw_mismatches": 0,
+      "registered": true,
+      "traces": [
+        "A",
+        "B",
+        "C",
+        "AA",
+        "AB",
+        "AC",
+        "BA",
+        "CA",
+        "AAA",
+        "ABA",
+        "ACA"
+      ]
+    },
+    "local-task": {
+      "calls": 352,
+      "contexts": 176,
+      "contrasts": {
+        "pilot/ordinary": {
+          "ABA_vs_A": {
+            "different": 0,
+            "equal": 4,
+            "unstable": 0
+          },
+          "ABA_vs_AAA": {
+            "different": 0,
+            "equal": 4,
+            "unstable": 0
+          },
+          "ABA_vs_ACA": {
+            "different": 0,
+            "equal": 4,
+            "unstable": 0
+          },
+          "same_backend_dynamic_vs_static": {
+            "different": 0,
+            "equal": 88
+          },
+          "same_mode_backend_vs_backend": {
+            "different": 0,
+            "equal": 88
+          }
+        },
+        "pilot/transposed": {
+          "ABA_vs_A": {
+            "different": 1,
+            "equal": 3,
+            "unstable": 0
+          },
+          "ABA_vs_AAA": {
+            "different": 1,
+            "equal": 3,
+            "unstable": 0
+          },
+          "ABA_vs_ACA": {
+            "different": 1,
+            "equal": 3,
+            "unstable": 0
+          },
+          "same_backend_dynamic_vs_static": {
+            "different": 2,
+            "equal": 86
+          },
+          "same_mode_backend_vs_backend": {
+            "different": 2,
+            "equal": 86
+          }
+        }
+      },
+      "device_id": "local-task",
+      "findings": [
+        {
+          "backend_scope": "vmvx_only",
+          "case": "pilot",
+          "lanes": {
+            "vmvx/dynamic": {
+              "events": [
+                {
+                  "first_difference": {
+                    "actual": 118,
+                    "expected": 117,
+                    "index": [
+                      0,
+                      0
+                    ],
+                    "kind": "value"
+                  },
+                  "injected": true,
+                  "observed": {
+                    "dtype": "int32",
+                    "sha256": "2173973d29b051cb4b020e56f9ef12c12ef04363a31982d47e30b11f22a6db90",
+                    "shape": [
+                      6,
+                      3
+                    ]
+                  },
+                  "pass_number": 1,
+                  "position": 3,
+                  "trace": "ABA"
+                },
+                {
+                  "first_difference": {
+                    "actual": 118,
+                    "expected": 117,
+                    "index": [
+                      0,
+                      0
+                    ],
+                    "kind": "value"
+                  },
+                  "injected": true,
+                  "observed": {
+                    "dtype": "int32",
+                    "sha256": "2173973d29b051cb4b020e56f9ef12c12ef04363a31982d47e30b11f22a6db90",
+                    "shape": [
+                      6,
+                      3
+                    ]
+                  },
+                  "pass_number": 2,
+                  "position": 3,
+                  "trace": "ABA"
+                }
+              ],
+              "history": "shape_excursion_only",
+              "mlir": "module @probe {\n  func.func @mm(%x: tensor<?x?xi32>, %y: tensor<?x?xi32>) -> tensor<?x?xi32> {\n    %zero = arith.constant 0 : index\n    %axis = arith.constant 0 : index\n    %m = tensor.dim %x, %zero : tensor<?x?xi32>\n    %n = tensor.dim %y, %axis : tensor<?x?xi32>\n    %z = arith.constant 0 : i32\n    %empty = tensor.empty(%m, %n) : tensor<?x?xi32>\n    %init = linalg.fill ins(%z : i32) outs(%empty : tensor<?x?xi32>) -> tensor<?x?xi32>\n    %prod = linalg.matmul indexing_maps = [affine_map<(i,j,k)->(i,k)>, affine_map<(i,j,k)->(j,k)>, affine_map<(i,j,k)->(i,j)>] ins(%x, %y : tensor<?x?xi32>, tensor<?x?xi32>) outs(%init : tensor<?x?xi32>) -> tensor<?x?xi32>\n    return %prod : tensor<?x?xi32>\n  }\n}\n",
+              "replay": "shape-replay replay --case pilot --seed 17 --host-control --trace ABA --out repro.json",
+              "shortest_observed": "ABA"
+            }
+          },
+          "layout": "transposed",
+          "mode_scope": "dynamic_only",
+          "prefix": "ABA"
+        }
+      ],
+      "injections": 2,
+      "mismatches": 2,
+      "raw_mismatches": 0,
+      "registered": true,
+      "traces": [
+        "A",
+        "B",
+        "C",
+        "AA",
+        "AB",
+        "AC",
+        "BA",
+        "CA",
+        "AAA",
+        "ABA",
+        "ACA"
+      ]
+    }
+  },
+  "elements_per_driver": 42176,
+  "injections": 2,
+  "mismatches": 2,
+  "modules": {
+    "pilot/ordinary/llvm-cpu/dynamic": {
+      "elements_per_driver": 5272,
+      "flags": [
+        "--iree-hal-target-backends=llvm-cpu",
+        "--iree-llvmcpu-target-cpu=generic"
+      ],
+      "mlir_sha256": "a91d38c357145b0dd7c74479a9ca0332b03dad3a16613b8f8c8d4ae97c1b1d40",
+      "observed_differences": 0,
+      "pairs": 44,
+      "raw_differences": 0,
+      "vmfb_sha256": "7db3b657042a6c060be9d4ce99d26e0cbeea80596e87ab1f2c0928f698d01ade"
+    },
+    "pilot/ordinary/llvm-cpu/static": {
+      "elements_per_driver": 5272,
+      "flags": [
+        "--iree-hal-target-backends=llvm-cpu",
+        "--iree-llvmcpu-target-cpu=generic"
+      ],
+      "mlir_sha256": "1d1696d59bebfd573fd0d706f4c63065c59e8cbefd3243a1873e792dae750366",
+      "observed_differences": 0,
+      "pairs": 44,
+      "raw_differences": 0,
+      "vmfb_sha256": "a7d00ca35f8b7cff930e2eb65c756fe803ba5c8f00ed57abe0e5d97e6ab5b8a4"
+    },
+    "pilot/ordinary/vmvx/dynamic": {
+      "elements_per_driver": 5272,
+      "flags": [
+        "--iree-hal-target-backends=vmvx"
+      ],
+      "mlir_sha256": "a91d38c357145b0dd7c74479a9ca0332b03dad3a16613b8f8c8d4ae97c1b1d40",
+      "observed_differences": 0,
+      "pairs": 44,
+      "raw_differences": 0,
+      "vmfb_sha256": "b80239097075625fdf00b8f78db6b7d5179fd6ff2d79818a91d54c16330e4bbe"
+    },
+    "pilot/ordinary/vmvx/static": {
+      "elements_per_driver": 5272,
+      "flags": [
+        "--iree-hal-target-backends=vmvx"
+      ],
+      "mlir_sha256": "1d1696d59bebfd573fd0d706f4c63065c59e8cbefd3243a1873e792dae750366",
+      "observed_differences": 0,
+      "pairs": 44,
+      "raw_differences": 0,
+      "vmfb_sha256": "2bdf00f2f7ea8941a2dfcd07e7b429305d7259153799f25a558b65b2c4d08216"
+    },
+    "pilot/transposed/llvm-cpu/dynamic": {
+      "elements_per_driver": 5272,
+      "flags": [
+        "--iree-hal-target-backends=llvm-cpu",
+        "--iree-llvmcpu-target-cpu=generic"
+      ],
+      "mlir_sha256": "27877aac539dbcf0ee88b100e4e7aa202bc730849915471ba4bdc1aa0bf58ffd",
+      "observed_differences": 0,
+      "pairs": 44,
+      "raw_differences": 0,
+      "vmfb_sha256": "cae08582de9b6fe85ba297411bdc99eba3b7550788c4649a79958c71f629d54b"
+    },
+    "pilot/transposed/llvm-cpu/static": {
+      "elements_per_driver": 5272,
+      "flags": [
+        "--iree-hal-target-backends=llvm-cpu",
+        "--iree-llvmcpu-target-cpu=generic"
+      ],
+      "mlir_sha256": "4c1a147132758adac42dcef8032c2f1f2f95205e5ada3c68af1a418d2200133c",
+      "observed_differences": 0,
+      "pairs": 44,
+      "raw_differences": 0,
+      "vmfb_sha256": "5a57588e7e6520577c93e63709801ddf1c3451752854d6310d40bab66857afd8"
+    },
+    "pilot/transposed/vmvx/dynamic": {
+      "elements_per_driver": 5272,
+      "flags": [
+        "--iree-hal-target-backends=vmvx"
+      ],
+      "mlir_sha256": "27877aac539dbcf0ee88b100e4e7aa202bc730849915471ba4bdc1aa0bf58ffd",
+      "observed_differences": 2,
+      "pairs": 44,
+      "raw_differences": 0,
+      "vmfb_sha256": "ea52efb953ec11b2353b1bcac9ee87dccf0a530ac757acd23260f26e80a2aa3e"
+    },
+    "pilot/transposed/vmvx/static": {
+      "elements_per_driver": 5272,
+      "flags": [
+        "--iree-hal-target-backends=vmvx"
+      ],
+      "mlir_sha256": "4c1a147132758adac42dcef8032c2f1f2f95205e5ada3c68af1a418d2200133c",
+      "observed_differences": 0,
+      "pairs": 44,
+      "raw_differences": 0,
+      "vmfb_sha256": "ad356615cbcd046b26e51092a3af706e6086b1689b08eeafcc90e30dc3c1e14b"
+    }
+  },
+  "mutant": true,
+  "observed_differences": 2,
+  "packages": {
+    "iree-base-compiler": "3.15.0",
+    "iree-base-runtime": "3.15.0",
+    "numpy": "2.2.6"
+  },
+  "pairs": 352,
+  "passes": [
+    "forward",
+    "reverse"
+  ],
+  "platform": [
+    "Linux",
+    "x86_64"
+  ],
+  "protocol": 2,
+  "python": "3.12.16",
+  "raw_differences": 0,
+  "raw_mismatches": 0,
+  "run_kind": "host_copy_control",
+  "script_sha256": "7df485aa41301ce00adee81a448f34e0d79df518d8dba760330574fc5c87564e",
+  "seed": 17,
+  "stage": "complete",
+  "status": "mismatch",
+  "traces": [
+    "A",
+    "B",
+    "C",
+    "AA",
+    "AB",
+    "AC",
+    "BA",
+    "CA",
+    "AAA",
+    "ABA",
+    "ACA"
+  ],
+  "version": "0.1.0"
+}
